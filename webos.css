@@ -25,6 +25,7 @@ button:disabled, input:disabled { opacity: .63; }
 button:disabled { cursor: default; }
 :is(input, button):focus-visible { outline: 2px solid light-dark(#14558b, #9ed1ff); outline-offset: 2px; }
 p { margin: 0; }
+.stay, [role=status] { overflow-wrap: anywhere; }
 ol { flex: 1; min-height: 0; margin: 0; padding: .7rem; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--irc-border); background: var(--irc-input); color: var(--irc-text); list-style: none; }
 li { overflow-wrap: anywhere; white-space: pre-wrap; }
 [data-server-delivery]:empty { display: none; }
@@ -32,4 +33,13 @@ li { overflow-wrap: anywhere; white-space: pre-wrap; }
 @container (max-width: 560px) {
   input, button { min-height: 44px; }
   ol { padding: .45rem; }
+}
+
+/* Reserve the window corner even before the first delivery notice appears.
+   The compact desktop has a 44px resize target. Phones use a single window. */
+@media (min-width: 561px) {
+  .compose { margin-right: 36px; }
+}
+@media (pointer: coarse) {
+  input, button { min-height: 44px; }
 }
